@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K51</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f2f4f5;--surface:#fff;--ink:#101418;--mute:#5b646d;--line:#d9dee2;--accent:#2f5bff;--sale:#e5322d;--on-ink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1114;--surface:#171b20;--ink:#f1f3f5;--mute:#9aa4ad;--line:#2a3036;--accent:#7b97ff;--sale:#ff6b64;--on-ink:#0e1114;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1114;--surface:#171b20;--ink:#f1f3f5;--mute:#9aa4ad;--line:#2a3036;--accent:#7b97ff;--sale:#ff6b64;--on-ink:#0e1114;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Manrope,system-ui,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.top{background:var(--ink);color:var(--on-ink);font-size:13px;padding:8px 0}
+.top .wrap{display:flex;gap:8px 24px;flex-wrap:wrap;justify-content:space-between}
+header.main{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header.main .wrap{display:flex;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
+.logo{font-weight:800;font-size:28px;letter-spacing:-.04em}
+.logo b{color:var(--accent)}
+.search{flex:1;min-width:0}
+.search input{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 14px;font:inherit}
+.cart{height:42px;border:0;border-radius:10px;background:var(--ink);color:var(--on-ink);padding:0 16px;font:600 15px Manrope,sans-serif;cursor:pointer}
+nav.cats{background:var(--surface);border-bottom:1px solid var(--line)}
+nav.cats .wrap{display:flex;gap:4px;overflow-x:auto}
+nav.cats a{padding:12px 14px;font-weight:600;white-space:nowrap;color:var(--mute)}
+nav.cats a:first-child,nav.cats a:hover{color:var(--ink)}
+nav.cats a.sale{color:var(--sale)}
+.hero{padding:40px 0 24px}
+.hero h1{font-size:clamp(34px,7vw,72px);line-height:1.02;letter-spacing:-.04em;margin:0 0 14px;font-weight:800;max-width:14ch}
+.hero p{margin:0 0 22px;color:var(--mute);max-width:52ch}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 22px;border-radius:10px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:36px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;min-height:140px;display:flex;flex-direction:column;justify-content:space-between}
+.tile:nth-child(1){border-left:6px solid var(--accent)}
+.tile:nth-child(2){border-left:6px solid var(--sale)}
+.tile:nth-child(3){border-left:6px solid var(--ink)}
+.tile h3{margin:0;font-size:20px}
+.tile span{color:var(--mute);font-size:14px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.head h2{margin:0;font-size:26px;letter-spacing:-.02em}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:7px 16px;font:600 14px Manrope,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:1/1;display:grid;place-items:center;font-weight:800;font-size:44px;color:rgba(255,255,255,.9);position:relative}
+.badge{position:absolute;top:10px;left:10px;background:var(--sale);color:#fff;font-size:13px;font-weight:800;padding:3px 9px;border-radius:6px}
+.info{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info h4{margin:0;font-size:15px;font-weight:600}
+.price{display:flex;gap:8px;align-items:baseline}
+.price b{font-size:18px}
+.price s{color:var(--mute);font-size:13px}
+.add{margin-top:auto;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:9px;height:38px;font:600 14px Manrope,sans-serif;cursor:pointer}
+.add:hover{background:var(--ink);color:var(--on-ink)}
+footer{background:var(--surface);border-top:1px solid var(--line);margin-top:48px;padding:36px 0 24px}
+.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+footer h5{margin:0 0 10px;font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;color:var(--mute);font-size:14px}
+footer a:hover{color:var(--ink)}
+.copy{margin-top:28px;color:var(--mute);font-size:13px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--on-ink);padding:10px 18px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.tiles,.fcols{grid-template-columns:1fr}.logo{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Утас: 7700-0000 · 11:30–20:00, бүтэнсайнд амарна</span><span>Хүргэлт 24–72 цагт</span></div></div>
+<header class="main"><div class="wrap">
+<a class="logo" href="#" aria-label="K51">K<b>51</b></a>
+<div class="search"><input type="search" id="q" placeholder="Бүтээгдэхүүн хайх" aria-label="Хайх"></div>
+<button class="cart" id="cartBtn" type="button">Сагс <span id="cnt">0</span></button>
+</div></header>
+<nav class="cats"><div class="wrap">
+<a href="#products">Бүгд</a><a class="sale" href="#products" data-go="sale">Хямдрал</a><a href="#products" data-go="featured">Онцлох</a><a href="#products" data-go="best">Бестселлер</a><a href="#branches">Салбарууд</a>
+</div></nav>
+
+<main class="wrap">
+<section class="hero">
+<h1>Шинэ жилийн хямдрал</h1>
+<p>Бэлэн бараа хэдхэн цагт, захиалгын бараа 24–72 цагт танд хүрнэ.</p>
+<a class="btn" href="#products" data-go="sale">Хямдралыг үзэх</a>
+</section>
+
+<section class="tiles" aria-label="Ангилал">
+<a class="tile" href="#products" data-go="all"><h3>Гар утас</h3><span>Цааш үзэх</span></a>
+<a class="tile" href="#products" data-go="all"><h3>Чихэвч, дуу</h3><span>Цааш үзэх</span></a>
+<a class="tile" href="#products" data-go="all"><h3>Гэр ахуйн цахилгаан</h3><span>Цааш үзэх</span></a>
+</section>
+
+<section id="products">
+<div class="head"><h2>Бүтээгдэхүүн</h2>
+<div class="chips" id="chips">
+<button class="chip" data-f="all" aria-pressed="true">Бүгд</button>
+<button class="chip" data-f="sale" aria-pressed="false">Хямдрал</button>
+<button class="chip" data-f="featured" aria-pressed="false">Онцлох</button>
+<button class="chip" data-f="best" aria-pressed="false">Бестселлер</button>
+</div></div>
+<div class="grid" id="grid"></div>
+</section>
+</main>
+
+<footer id="branches"><div class="wrap">
+<div class="fcols">
+<div><h5>Туслах цэс</h5><ul><li><a href="#">Бидний тухай</a></li><li><a href="#">Холбоо барих</a></li><li><a href="#">Түгээмэл асуулт</a></li><li><a href="#">Нийтлэлүүд</a></li><li><a href="#">Ажлын байр</a></li><li><a href="#">Салбарууд</a></li></ul></div>
+<div><h5>Бүтээгдэхүүн</h5><ul><li><a href="#products" data-go="all">Бүх бүтээгдэхүүн</a></li><li><a href="#products" data-go="featured">Онцлох бүтээгдэхүүн</a></li><li><a href="#products" data-go="best">Бестселлер</a></li><li><a href="#products" data-go="sale">Хямдарсан бүтээгдэхүүн</a></li></ul></div>
+<div><h5>Холбоо барих</h5><ul><li>Утас: 7700-0000</li><li>И-мэйл: info@k51.mn</li><li>Улаанбаатар хот</li></ul></div>
+</div>
+<div class="copy">©2026 K51. Бүх эрх хуулиар хамгаалагдсан.</div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var P=[
+{n:"Гар утас X1",p:1290000,o:1590000,t:["sale","featured"],c:"#2f5bff"},
+{n:"Утасгүй чихэвч",p:189000,o:249000,t:["sale","best"],c:"#e5322d"},
+{n:"Ухаалаг цаг",p:329000,o:null,t:["featured"],c:"#101418"},
+{n:"Bluetooth чанга яригч",p:139000,o:179000,t:["sale"],c:"#0f8a6d"},
+{n:"Цахилгаан данх",p:69000,o:null,t:["best"],c:"#8a5cf6"},
+{n:"Агаар шүүгч",p:459000,o:559000,t:["sale","featured"],c:"#d97706"},
+{n:"Цэнэглэгч 65W",p:59000,o:null,t:["best"],c:"#0e7490"},
+{n:"Хөдөлгөөнт цэнэглэгч",p:99000,o:129000,t:["sale","best"],c:"#be185d"}
+];
+var cnt=0,cur="all",gridEl=document.getElementById("grid"),toastEl=document.getElementById("toast"),timer;
+function fmt(x){return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g,"’")+"₮"}
+function render(){
+var q=document.getElementById("q").value.trim().toLowerCase();
+var list=P.filter(function(x){return(cur==="all"||x.t.indexOf(cur)>-1)&&x.n.toLowerCase().indexOf(q)>-1});
+gridEl.innerHTML=list.length?list.map(function(x){
+var d=x.o?Math.round((1-x.p/x.o)*100):0;
+return '<article class="card"><div class="ph" style="background:'+x.c+'">'+x.n.charAt(0)+(d?'<span class="badge">-'+d+'%</span>':'')+'</div><div class="info"><h4>'+x.n+'</h4><div class="price"><b>'+fmt(x.p)+'</b>'+(x.o?'<s>'+fmt(x.o)+'</s>':'')+'</div><button class="add" type="button" data-n="'+x.n+'">Сагсанд хийх</button></div></article>'
+}).join(""):'<p>Бүтээгдэхүүн олдсонгүй. Өөр үгээр хайж үзнэ үү.</p>';
+}
+function setF(f){cur=f;document.querySelectorAll(".chip").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.f===f)});render()}
+function toast(m){toastEl.textContent=m;toastEl.classList.add("on");clearTimeout(timer);timer=setTimeout(function(){toastEl.classList.remove("on")},1800)}
+document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(b)setF(b.dataset.f)});
+document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g)setF(g.dataset.go)});
+gridEl.addEventListener("click",function(e){var b=e.target.closest(".add");if(!b)return;cnt++;document.getElementById("cnt").textContent=cnt;toast(b.dataset.n+" сагсанд нэмэгдлээ")});
+document.getElementById("q").addEventListener("input",render);
+document.getElementById("cartBtn").addEventListener("click",function(){toast(cnt?cnt+" бараа сагсанд байна":"Сагс хоосон байна")});
+render();
+</script>
+</body>
+</html>
